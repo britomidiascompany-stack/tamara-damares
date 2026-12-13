@@ -272,24 +272,26 @@ const LANCAMENTOS = {
         key: 'antes',
         label: 'Antes da aula',
         mensagens: [
-          msg('Mensagem 1: falta 1 hora', 'Envio: 08:00', `Bom diaaa! ✨\n\nÉ hoje o Workshop AIM LAB com a Tamara Damares!\n\nComeçamos em 1 hora, às 9h00. Pega o seu caderno, encontra um cantinho tranquilo e chega com a ideia do seu evento em mente.`),
-          msg('Mensagem 2: faltam 30 minutos', 'Envio: 08:30', `⏰ Faltam 30 minutos!\n\nO Workshop AIM LAB começa às 9h00.\n\nJá deixa o Zoom aberto e os materiais da aula por perto:\n${MATERIAIS}`),
-          msg('Mensagem 3: começou', 'Envio: 09:00', `🚨 Estamos ao vivo!\n\nO Workshop AIM LAB já começou. Entra agora, a abertura está imperdível.`),
-          msg('Mensagem 4: ainda dá tempo', 'Envio: 09:10', `Ei, você tá aí? 👀\n\nA Tamara já está ao vivo no Workshop AIM LAB. Ainda dá tempo de entrar e acompanhar desde o começo.`)
+          { titulo: 'Mensagem 1: falta 1 hora', horario: 'Envio: 08:00', blocos: [{ texto: `Bom diaaa! ✨\n\nÉ hoje o Workshop AIM LAB com a Tamara Damares!\n\nComeçamos em 1 hora, às 9h00. Pega o seu caderno, encontra um cantinho tranquilo e chega com a ideia do seu evento em mente.\n\n${ZOOM}` }] },
+          { titulo: 'Mensagem 2: materiais da aula', horario: 'Envio: 08:05', blocos: [{ texto: `📚 Os materiais da aula já estão disponíveis!\n\n🗺️ Mapa 01: As 14 etapas, com prompts de IA\n📅 Mapa 02: Estrutura e cronograma de eventos\n🎤 Mapa 03: Mapa do Workshop MEI\n\nBaixe aqui e, se puder, imprima para preencher junto com a Tamara:\n${MATERIAIS}` }] },
+          { titulo: 'Mensagem 3: último dia da gravação', horario: 'Envio: 08:10 (vale só até as 9h00)', blocos: [{ texto: `⏰ ATENÇÃO: hoje é o último dia para garantir a gravação!\n\n🎞️ Gravação completa do workshop para você ver e rever por 1 ano, por 12x de R$ 9,97.\n\nVamos liberar a compra somente até o início da aula, às 9h00. Depois disso, não será mais possível adquirir.\n\nGaranta a sua agora 👇\n{{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' }, instrucao: 'Cole no campo o link de compra só da gravação antes de copiar.' }] },
+          msg('Mensagem 4: faltam 30 minutos', 'Envio: 08:30', `⏰ Faltam 30 minutos!\n\nO Workshop AIM LAB começa às 9h00.\n\nJá deixa o Zoom aberto e os materiais da aula por perto.`),
+          msg('Mensagem 5: começou', 'Envio: 09:00', `🚨 Estamos ao vivo!\n\nO Workshop AIM LAB já começou. Entra agora, a abertura está imperdível.`),
+          msg('Mensagem 6: ainda dá tempo', 'Envio: 09:10', `Ei, você tá aí? 👀\n\nA Tamara já está ao vivo no Workshop AIM LAB. Ainda dá tempo de entrar e acompanhar desde o começo.`)
         ]
       },
       {
         key: 'aula',
         label: 'Durante a aula',
         mensagens: [
-          msg('Mensagem 5: Método autoral', 'Quando a Tamara começar o Método autoral (previsão 9h15)', `🧩 Método autoral: AO VIVO AGORA!\n\nA Tamara está mostrando como organizar o que você já sabe em um método com a sua cara.\n\nPega o Mapa 01 e acompanha junto.`, { gatilho: true }),
-          msg('Mensagem 6: Construção do evento', 'Quando começar a Construção do evento (previsão 9h45)', `📍 Construção do evento: AO VIVO AGORA!\n\nHora de tirar o evento do papel: formato, estrutura e cronograma.\n\nPega o Mapa 02. Essa parte é muito prática.`, { gatilho: true }),
+          msg('Mensagem 7: Método autoral', 'Quando a Tamara começar o Método autoral (previsão 9h15)', `🧩 Método autoral: AO VIVO AGORA!\n\nA Tamara está mostrando como organizar o que você já sabe em um método com a sua cara.\n\nPega o Mapa 01 e acompanha junto.`, { gatilho: true }),
+          msg('Mensagem 8: Construção do evento', 'Quando começar a Construção do evento (previsão 9h45)', `📍 Construção do evento: AO VIVO AGORA!\n\nHora de tirar o evento do papel: formato, estrutura e cronograma.\n\nPega o Mapa 02. Essa parte é muito prática.`, { gatilho: true }),
           {
-            titulo: 'Mensagem 7: Intervalo', gatilho: true, horario: 'Quando avisarem o intervalo (previsão 10h35)',
+            titulo: 'Mensagem 9: Intervalo', gatilho: true, horario: 'Quando avisarem o intervalo (previsão 10h35)',
             blocos: [{ texto: `☕ Intervalo rapidinho!\n\nVoltamos às {{HORARIO}}. Aproveita para se hidratar e não sai do Zoom.`, editavel: { token: '{{HORARIO}}', default: '10h40' }, instrucao: 'Troque pelo horário de volta que a Tamara falar ao vivo.' }]
           },
-          msg('Mensagem 8: MEI e palestra', 'Na volta do intervalo (previsão 10h40)', `Voltamos! 🔥\n\nAgora é MEI e palestra: a Tamara está mostrando como montar o seu workshop e fazer um pitch com segurança.\n\nPega o Mapa 03.`, { gatilho: true }),
-          msg('Mensagem 9: Matemática do evento', 'Quando começar a Matemática do evento (previsão 11h20)', `🧮 Matemática do evento: AO VIVO AGORA!\n\nA Tamara está fazendo as contas de um evento na prática: ingressos, custos e oferta, em uma simulação ilustrativa.`, { gatilho: true })
+          msg('Mensagem 10: MEI e palestra', 'Na volta do intervalo (previsão 10h40)', `Voltamos! 🔥\n\nAgora é MEI e palestra: a Tamara está mostrando como montar o seu workshop e fazer um pitch com segurança.\n\nPega o Mapa 03.`, { gatilho: true }),
+          msg('Mensagem 11: Matemática do evento', 'Quando começar a Matemática do evento (previsão 11h20)', `🧮 Matemática do evento: AO VIVO AGORA!\n\nA Tamara está fazendo as contas de um evento na prática: ingressos, custos e oferta, em uma simulação ilustrativa.`, { gatilho: true })
         ]
       },
       {
@@ -297,7 +299,7 @@ const LANCAMENTOS = {
         label: 'Oferta',
         mensagens: [
           {
-            titulo: 'Mensagem 10: Abertura da oferta', gatilho: true, horario: 'Quando a Tamara apresentar o AIM LAB Private (previsão 11h35)',
+            titulo: 'Mensagem 12: Abertura da oferta', gatilho: true, horario: 'Quando a Tamara apresentar o AIM LAB Private (previsão 11h35)',
             blocos: [
               { texto: `🚨 Apresentando o AIM LAB Private: do projeto à execução.\n\nUm acompanhamento estratégico para quem quer colocar o evento de pé com a Tamara Damares.` },
               { texto: `O que você recebe:\n\n✅ Diagnóstico estratégico do método, do evento, do posicionamento e da oferta\n✅ Consultoria individual de 1 hora com a Tamara\n✅ Trello de implementação, com etapas e tarefas do projeto\n✅ Curso gravado para apoiar a implementação` },
@@ -306,7 +308,7 @@ const LANCAMENTOS = {
             ]
           },
           {
-            titulo: 'Mensagem 11: Lembrete antes de encerrar', gatilho: true, horario: 'Perto do encerramento (previsão 11h50)',
+            titulo: 'Mensagem 13: Lembrete antes de encerrar', gatilho: true, horario: 'Perto do encerramento (previsão 11h50)',
             blocos: [{ texto: `⏳ Estamos quase encerrando!\n\nSe você quer a Tamara com você na construção do seu evento, essa é a hora de entrar no AIM LAB Private.\n\n👉 {{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' } }]
           }
         ]
@@ -316,7 +318,7 @@ const LANCAMENTOS = {
         label: 'Encerramento',
         mensagens: [
           {
-            titulo: 'Mensagem 12: Agradecimento', gatilho: true, horario: 'No encerramento (previsão 12h00)',
+            titulo: 'Mensagem 14: Agradecimento', gatilho: true, horario: 'No encerramento (previsão 12h00)',
             blocos: [
               { texto: `Que manhã! ✨\n\nObrigada por estar no Workshop AIM LAB. Agora é colocar em prática o que você construiu hoje.\n\nTamara Damares` },
               { texto: `📚 Os materiais da aula continuam aqui:\n${MATERIAIS}\n\n🎞️ Quem garantiu a gravação vai receber o acesso.` }
