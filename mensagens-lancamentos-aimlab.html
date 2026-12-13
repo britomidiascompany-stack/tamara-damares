@@ -302,6 +302,13 @@ const LANCAMENTOS = {
         ]
       },
       {
+        key: 'prevenda',
+        label: 'Grupo de pré-venda',
+        mensagens: [
+          { titulo: 'Descrição do grupo', horario: 'Colar na descrição do grupo de pré-venda', blocos: [{ texto: `🔒 Grupo de pré-venda | AIM LAB Private\n\nEste é o grupo de quem quer dar o próximo passo depois do Workshop AIM LAB.\n\nAIM LAB Private: do projeto à execução. Um acompanhamento estratégico com a Tamara Damares para validar, organizar e implementar o seu evento.\n\nAqui você recebe primeiro:\n✅ O que está incluso\n✅ As condições de pagamento\n✅ O link para garantir a sua vaga\n\nFique de olho: os avisos serão enviados durante a aula deste domingo, 13/12.` }] }
+        ]
+      },
+      {
         key: 'oferta',
         label: 'Oferta',
         mensagens: [
@@ -311,13 +318,12 @@ const LANCAMENTOS = {
             blocos: [
               { texto: `🚨 AIM LAB Private: do projeto à execução.\n\nExiste uma diferença enorme entre ter um projeto desenhado e ter um projeto validado, organizado e pronto para ser implementado.\n\nÉ um acompanhamento estratégico para dar esse passo com a Tamara Damares.` },
               { texto: `O que você recebe:\n\n✅ Consultoria individual: 1 hora de direcionamento com a Tamara\n✅ Diagnóstico estratégico: método, evento, posicionamento e oferta\n✅ Trello de implementação: etapas, tarefas e execução do projeto\n✅ Curso gravado: conteúdos para apoiar a implementação` },
-              { texto: `💳 Investimento: R$ 6.000`, instrucao: 'Parcelamento e forma de pagamento ainda a confirmar com a Tamara. Se ela confirmar, acrescente antes de enviar.' },
-              { texto: `👉 Para garantir a sua vaga:\n\n{{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' }, instrucao: 'Link de compra ou do atendimento comercial (o mesmo do QR Code do slide). Cole no campo antes de copiar.' }
+              { texto: `💳 Investimento: R$ 6.000\n\nNo cartão: à vista ou 12x de R$ 638,94\n👉 https://lastlink.com/p/C6616378D/checkout-payment/\n\nNo boleto: entrada de R$ 620,54 + 11x de R$ 620,54\n👉 https://pay.tmb.com.br/AIMcompany/BUY359309PD`, instrucao: 'São os mesmos links dos dois QR Codes do slide.' }
             ]
           },
           {
             titulo: 'Mensagem 20: Lembrete antes de encerrar', gatilho: true, horario: 'Perto do encerramento (previsão 11h50)',
-            blocos: [{ texto: `⏳ Estamos quase encerrando!\n\nSe você quer a Tamara com você para tirar o seu evento do papel, essa é a hora de entrar no AIM LAB Private.\n\n👉 {{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' } }]
+            blocos: [{ texto: `⏳ Estamos quase encerrando!\n\nSe você quer a Tamara com você para tirar o seu evento do papel, essa é a hora de entrar no AIM LAB Private.\n\n💳 Cartão:\nhttps://lastlink.com/p/C6616378D/checkout-payment/\n\n📄 Boleto:\nhttps://pay.tmb.com.br/AIMcompany/BUY359309PD` }]
           }
         ]
       },
