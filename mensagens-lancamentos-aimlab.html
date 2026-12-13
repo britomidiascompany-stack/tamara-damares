@@ -263,7 +263,8 @@ stroke-linejoin="round" stroke-linecap="round" aria-label="BM Mídias">
 const ZOOM = 'Clique no link abaixo para entrar na aula ao vivo no Zoom 👇\n\nhttps://us06web.zoom.us/j/85777488688?pwd=Qk8I9T1TU0eZdFbtFoat6oZQe5JxCF.1';
 const MATERIAIS = 'https://aim-lab-materiais.britomidiascompany.workers.dev';
 const z = () => ({ texto: ZOOM });
-const msg = (titulo, horario, texto, extra) => ({ titulo, horario, blocos: [{ texto }, z()], ...(extra || {}) });
+const msg = (titulo, horario, texto, extra) => ({ titulo, horario, blocos: [{ texto: `${texto}\n\n${ZOOM}` }], ...(extra || {}) });
+const vivo = (titulo, horario, texto) => msg(titulo, horario, texto, { gatilho: true });
 const LANCAMENTOS = {
   aimlab: {
     label: 'AIM LAB · domingo 13/12, das 9h às 12h',
@@ -275,41 +276,48 @@ const LANCAMENTOS = {
           { titulo: 'Mensagem 1: falta 1 hora', horario: 'Envio: 08:00', blocos: [{ texto: `Bom diaaa! ✨\n\nÉ hoje o Workshop AIM LAB com a Tamara Damares!\n\nComeçamos em 1 hora, às 9h00. Pega o seu caderno, encontra um cantinho tranquilo e chega com a ideia do seu evento em mente.\n\n${ZOOM}` }] },
           { titulo: 'Mensagem 2: materiais da aula', horario: 'Envio: 08:05', blocos: [{ texto: `📚 Os materiais da aula já estão disponíveis!\n\n🗺️ Mapa 01: As 14 etapas, com prompts de IA\n📅 Mapa 02: Estrutura e cronograma de eventos\n🎤 Mapa 03: Mapa do Workshop MEI\n\nBaixe aqui e, se puder, imprima para preencher junto com a Tamara:\n${MATERIAIS}` }] },
           { titulo: 'Mensagem 3: último dia da gravação', horario: 'Envio: 08:10 (vale só até as 9h00)', blocos: [{ texto: `⏰ ATENÇÃO: hoje é o último dia para garantir a gravação!\n\n🎞️ Gravação completa do workshop para você ver e rever por 1 ano, por 12x de R$ 9,97.\n\nVamos liberar a compra somente até o início da aula, às 9h00. Depois disso, não será mais possível adquirir.\n\nGaranta a sua agora 👇\n{{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' }, instrucao: 'Cole no campo o link de compra só da gravação antes de copiar.' }] },
-          msg('Mensagem 4: faltam 30 minutos', 'Envio: 08:30', `⏰ Faltam 30 minutos!\n\nO Workshop AIM LAB começa às 9h00.\n\nJá deixa o Zoom aberto e os materiais da aula por perto.`),
-          msg('Mensagem 5: começou', 'Envio: 09:00', `🚨 Estamos ao vivo!\n\nO Workshop AIM LAB já começou. Entra agora, a abertura está imperdível.`),
-          msg('Mensagem 6: ainda dá tempo', 'Envio: 09:10', `Ei, você tá aí? 👀\n\nA Tamara já está ao vivo no Workshop AIM LAB. Ainda dá tempo de entrar e acompanhar desde o começo.`)
+          msg('Mensagem 4: faltam 30 minutos', 'Envio: 08:30', `⏰ Faltam 30 minutos!\n\nPara aproveitar as próximas 3 horas:\n\n🗺️ Mapas na mão, impressos ou abertos em PDF\n✍️ Caneta e papel, porque você vai escrever em cada bloco\n💬 Chat aberto, é por lá que você participa\n⏳ Fique até o fim, para sair com o evento montado`),
+          msg('Mensagem 5: começou', 'Envio: 09:00', `🚨 Estamos ao vivo!\n\nO Workshop AIM LAB começou: 3 horas, 3 mapas e o seu evento pocket pronto para aplicar.\n\nEntra agora!`),
+          msg('Mensagem 6: ainda dá tempo', 'Envio: 09:10', `Ei, você tá aí? 👀\n\nA Tamara já está ao vivo e você não precisa de milhares de seguidores, de uma grande estrutura nem de um auditório lotado para começar.\n\nPrecisa de método, estratégia e clareza. Vem!`)
         ]
       },
       {
         key: 'aula',
         label: 'Durante a aula',
         mensagens: [
-          msg('Mensagem 7: Método autoral', 'Quando a Tamara começar o Método autoral (previsão 9h15)', `🧩 Método autoral: AO VIVO AGORA!\n\nA Tamara está mostrando como organizar o que você já sabe em um método com a sua cara.\n\nPega o Mapa 01 e acompanha junto.`, { gatilho: true }),
-          msg('Mensagem 8: Construção do evento', 'Quando começar a Construção do evento (previsão 9h45)', `📍 Construção do evento: AO VIVO AGORA!\n\nHora de tirar o evento do papel: formato, estrutura e cronograma.\n\nPega o Mapa 02. Essa parte é muito prática.`, { gatilho: true }),
+          vivo('Mensagem 7: Os 5 erros', 'Slide "Os 5 erros" (bloco 01)', `⚠️ Atenção: AO VIVO AGORA!\n\nOs 5 erros de quem cria um evento. Antes de construir o seu, vem conferir se você não está caindo em nenhum deles.`),
+          vivo('Mensagem 8: Responda no chat', 'Slide "Responda no chat" (dinâmica de conexão)', `💬 Sua vez de participar! Responde no chat do Zoom:\n\n1️⃣ Qual conhecimento você domina?\n2️⃣ Que transformação você consegue entregar?\n3️⃣ O que está impedindo você de realizar o seu próximo evento?`),
+          vivo('Mensagem 9: Método autoral', 'Slide "Construção do método autoral" (bloco 02, previsão 9h15)', `🧩 Método autoral: AO VIVO AGORA!\n\nUm método não é uma coleção de aulas. É um caminho estruturado que leva a sua cliente do ponto A ao ponto B.\n\nAbre o Mapa 01 e vem!`),
+          vivo('Mensagem 10: Sua vez no Mapa 01', 'Slide "Hora de preencher o seu mapa" (12 minutos)', `✍️ Sua vez! 12 minutos no Mapa 01:\n\n✅ Cliente ideal\n✅ Principal dor\n✅ Transformação final\n✅ Três a cinco pilares\n✅ Nome do método`),
+          vivo('Mensagem 11: Construção do evento', 'Slide "Construção do evento ao vivo" (bloco 03, previsão 9h45)', `📍 Construção do evento: AO VIVO AGORA!\n\nHora de transformar o seu método em evento, com as 12 decisões: objetivo, público, nome, promessa, formato, data, ingresso, oferta e como lotar a sala.\n\nAbre o Mapa 02!`),
+          vivo('Mensagem 12: Sua vez no Mapa 02', 'Slide "Hora de desenhar o seu evento" (15 minutos)', `✍️ Sua vez! 15 minutos para desenhar o seu evento.\n\nNo Mapa 02, preencha o quadro "Meu plano de evento", do 1 ao 6.`),
           {
-            titulo: 'Mensagem 9: Intervalo', gatilho: true, horario: 'Quando avisarem o intervalo (previsão 10h35)',
-            blocos: [{ texto: `☕ Intervalo rapidinho!\n\nVoltamos às {{HORARIO}}. Aproveita para se hidratar e não sai do Zoom.`, editavel: { token: '{{HORARIO}}', default: '10h40' }, instrucao: 'Troque pelo horário de volta que a Tamara falar ao vivo.' }]
+            titulo: 'Mensagem 13: Intervalo', gatilho: true, horario: 'Slide "Voltamos em 5 minutos" (previsão 10h35)',
+            blocos: [{ texto: `☕ Intervalo de 5 minutos!\n\nVoltamos às {{HORARIO}}. Deixe o seu mapa por perto.\n\n${ZOOM}`, editavel: { token: '{{HORARIO}}', default: '10h40' }, instrucao: 'Troque pelo horário real de volta.' }]
           },
-          msg('Mensagem 10: MEI e palestra', 'Na volta do intervalo (previsão 10h40)', `Voltamos! 🔥\n\nAgora é MEI e palestra: a Tamara está mostrando como montar o seu workshop e fazer um pitch com segurança.\n\nPega o Mapa 03.`, { gatilho: true }),
-          msg('Mensagem 11: Matemática do evento', 'Quando começar a Matemática do evento (previsão 11h20)', `🧮 Matemática do evento: AO VIVO AGORA!\n\nA Tamara está fazendo as contas de um evento na prática: ingressos, custos e oferta, em uma simulação ilustrativa.`, { gatilho: true })
+          vivo('Mensagem 14: MEI e palestra', 'Slide "Mapeamento MEI e a sua palestra" (bloco 04, previsão 10h40)', `Voltamos! 🔥\n\nAgora é a sua palestra, da abertura ao pitch: o que a sua audiência precisa entender, sentir e decidir, nos 8 movimentos.\n\nAbre o Mapa 03!`),
+          vivo('Mensagem 15: Pitch Implacável', 'Slide "Pitch Implacável"', `🎤 Pitch Implacável: AO VIVO AGORA!\n\nComo vender no palco e nas reuniões: os 5 passos, storytelling, ancoragem e quebra de objeções.\n\nPitch não é improviso. É planejamento, clareza e estratégia.`),
+          vivo('Mensagem 16: Sua vez no Mapa 03', 'Slide "Hora de escrever a sua palestra" (15 minutos)', `✍️ Sua vez! 15 minutos para escrever a sua palestra no Mapa 03:\n\n✅ Abertura e conexão\n✅ Dor e quebra de crenças\n✅ Método e experiência\n✅ Visão de futuro e pitch\n\nDepois, 5 minutos para compartilhar e validar.`),
+          vivo('Mensagem 17: Matemática do evento', 'Slide "A matemática do evento" (bloco 05, previsão 11h20)', `🧮 A matemática do evento: AO VIVO AGORA!\n\nIngressos, oferta e custos em uma simulação ilustrativa. Depois é a sua conta: use o quadro "Projeção de resultado", no Mapa 02.`)
         ]
       },
       {
         key: 'oferta',
         label: 'Oferta',
         mensagens: [
+          vivo('Mensagem 18: Próximo passo', 'Slide "Você sai daqui com três construções" (previsão 11h35)', `🏁 Olha o que você construiu hoje:\n\n🗺️ A estrutura do seu método\n📅 O desenho do seu evento\n🎤 A arquitetura da sua palestra\n\nAgora a Tamara vai falar sobre o próximo passo. Não sai daí!`),
           {
-            titulo: 'Mensagem 12: Abertura da oferta', gatilho: true, horario: 'Quando a Tamara apresentar o AIM LAB Private (previsão 11h35)',
+            titulo: 'Mensagem 19: AIM LAB Private', gatilho: true, horario: 'Slide "AIM LAB Private: do projeto à execução"',
             blocos: [
-              { texto: `🚨 Apresentando o AIM LAB Private: do projeto à execução.\n\nUm acompanhamento estratégico para quem quer colocar o evento de pé com a Tamara Damares.` },
-              { texto: `O que você recebe:\n\n✅ Diagnóstico estratégico do método, do evento, do posicionamento e da oferta\n✅ Consultoria individual de 1 hora com a Tamara\n✅ Trello de implementação, com etapas e tarefas do projeto\n✅ Curso gravado para apoiar a implementação` },
-              { texto: `💳 Investimento: R$ 6.000`, instrucao: 'Parcelamento, Pix e desconto ainda não definidos. Se a Tamara confirmar, acrescente antes de enviar.' },
-              { texto: `👉 Para garantir a sua vaga:\n\n{{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' }, instrucao: 'Link de compra ainda não definido (checkout ou WhatsApp do comercial). Cole no campo antes de copiar.' }
+              { texto: `🚨 AIM LAB Private: do projeto à execução.\n\nExiste uma diferença enorme entre ter um projeto desenhado e ter um projeto validado, organizado e pronto para ser implementado.\n\nÉ um acompanhamento estratégico para dar esse passo com a Tamara Damares.` },
+              { texto: `O que você recebe:\n\n✅ Consultoria individual: 1 hora de direcionamento com a Tamara\n✅ Diagnóstico estratégico: método, evento, posicionamento e oferta\n✅ Trello de implementação: etapas, tarefas e execução do projeto\n✅ Curso gravado: conteúdos para apoiar a implementação` },
+              { texto: `💳 Investimento: R$ 6.000`, instrucao: 'Parcelamento e forma de pagamento ainda a confirmar com a Tamara. Se ela confirmar, acrescente antes de enviar.' },
+              { texto: `👉 Para garantir a sua vaga:\n\n{{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' }, instrucao: 'Link de compra ou do atendimento comercial (o mesmo do QR Code do slide). Cole no campo antes de copiar.' }
             ]
           },
           {
-            titulo: 'Mensagem 13: Lembrete antes de encerrar', gatilho: true, horario: 'Perto do encerramento (previsão 11h50)',
-            blocos: [{ texto: `⏳ Estamos quase encerrando!\n\nSe você quer a Tamara com você na construção do seu evento, essa é a hora de entrar no AIM LAB Private.\n\n👉 {{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' } }]
+            titulo: 'Mensagem 20: Lembrete antes de encerrar', gatilho: true, horario: 'Perto do encerramento (previsão 11h50)',
+            blocos: [{ texto: `⏳ Estamos quase encerrando!\n\nSe você quer a Tamara com você para tirar o seu evento do papel, essa é a hora de entrar no AIM LAB Private.\n\n👉 {{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' } }]
           }
         ]
       },
@@ -317,12 +325,10 @@ const LANCAMENTOS = {
         key: 'final',
         label: 'Encerramento',
         mensagens: [
+          vivo('Mensagem 21: Seu compromisso', 'Slide "Escreva o seu compromisso" (previsão 11h55)', `📝 Antes de sair, escreve o seu compromisso:\n\n1️⃣ A data prevista para o seu evento\n2️⃣ A sua primeira ação nas próximas 24 horas\n3️⃣ O compromisso que você assume com você a partir de hoje`),
           {
-            titulo: 'Mensagem 14: Agradecimento', gatilho: true, horario: 'No encerramento (previsão 12h00)',
-            blocos: [
-              { texto: `Que manhã! ✨\n\nObrigada por estar no Workshop AIM LAB. Agora é colocar em prática o que você construiu hoje.\n\nTamara Damares` },
-              { texto: `📚 Os materiais da aula continuam aqui:\n${MATERIAIS}\n\n🎞️ Quem garantiu a gravação vai receber o acesso.` }
-            ]
+            titulo: 'Mensagem 22: Agradecimento', gatilho: true, horario: 'Slide "Obrigada" (previsão 12h00)',
+            blocos: [{ texto: `Que manhã! ✨\n\nO seu próximo nível não começa quando tudo estiver perfeito. Começa quando você decide executar.\n\nObrigada por estar no Workshop AIM LAB. Nos vemos no seu evento!\n\nTamara Damares\n\n📚 Os materiais continuam aqui:\n${MATERIAIS}\n\n🎞️ Quem garantiu a gravação vai receber o acesso.` }]
           }
         ]
       }
