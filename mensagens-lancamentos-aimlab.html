@@ -305,6 +305,7 @@ const LANCAMENTOS = {
         key: 'prevenda',
         label: 'Grupo de pré-venda',
         mensagens: [
+          { titulo: 'Convite para o grupo de pré-venda', gatilho: true, horario: 'Enviar no grupo geral quando aparecer o slide do grupo de pré-venda', blocos: [{ texto: `🚨 Acabamos de abrir o grupo de pré-venda!\n\nTemos uma oferta super especial para você ter um acompanhamento mais próximo, ou então individual, com a Tamara.\n\nQuem estiver no grupo recebe as informações antes de todo mundo.\n\nEntra agora 👇\nhttps://chat.whatsapp.com/Dm3h6LM8RSRAki6vPkXY5E` }] },
           { titulo: 'Descrição do grupo', horario: 'Colar na descrição do grupo de pré-venda', blocos: [{ texto: `🔒 Grupo de pré-venda | AIM LAB Private\n\nEste é o grupo de quem quer dar o próximo passo depois do Workshop AIM LAB.\n\nAIM LAB Private: do projeto à execução. Um acompanhamento estratégico com a Tamara Damares para validar, organizar e implementar o seu evento.\n\nAqui você recebe primeiro:\n✅ O que está incluso\n✅ As condições de pagamento\n✅ O link para garantir a sua vaga\n\nFique de olho: os avisos serão enviados durante a aula deste domingo, 13/12.` }] }
         ]
       },
@@ -314,7 +315,7 @@ const LANCAMENTOS = {
         mensagens: [
           vivo('Mensagem 18: Próximo passo', 'Slide "Você sai daqui com três construções" (previsão 11h35)', `🏁 Olha o que você construiu hoje:\n\n🗺️ A estrutura do seu método\n📅 O desenho do seu evento\n🎤 A arquitetura da sua palestra\n\nAgora a Tamara vai falar sobre o próximo passo. Não sai daí!`),
           {
-            titulo: 'Mensagem 19: AIM LAB Private', gatilho: true, horario: 'Slide "AIM LAB Private: do projeto à execução"',
+            titulo: 'Mensagem 19: AIM LAB Private', gatilho: true, horario: 'Slide "AIM LAB Private": enviar PRIMEIRO no grupo de pré-venda, depois no geral',
             blocos: [
               { texto: `🚨 AIM LAB Private\n\nOs códigos de crescimento para 2027. Do projeto à execução.\n\nExiste uma diferença enorme entre ter um projeto desenhado e ter um projeto validado, organizado e pronto para ser implementado.`, anexos: [{ label: '🖼️ Ver imagem da oferta (enviar junto)', url: 'img/aimlab-private-oferta.jpg', download: 'img/aimlab-private-oferta.jpg' }] },
               { texto: `Tudo o que você recebe:\n\n✅ Consultoria individual com a Tamara: 1 hora de direcionamento para o seu projeto\n✅ Diagnóstico estratégico: método, evento, posicionamento e oferta\n✅ Trello de implementação: robôs de IA, modelos, checklists e plano de ação\n✅ Curso gravado em 8 jogadas: do planejamento às estratégias e parcerias` },
