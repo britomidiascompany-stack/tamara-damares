@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Mensagens do Grupo | Workshop AIM LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--roxo: #8A6218;
+--roxo-dark: #6B4A0F;
+--roxo-deep: #2A1F0C;
+--roxo-light: #D6AA52;
+--roxo-xlight: #F8EFDC;
+--preto: #0A0A0A;
+--ink: #141018;
+--cinza: #5B5566;
+--linha: #EAE3D5;
+--bg: #FFFFFF;
+--bg-soft: #FAF7F0;
+--verde: #15803D;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); font-family: 'Poppins', sans-serif; color: var(--ink); }
+
+.hero {
+position: relative;
+overflow: hidden;
+background:
+radial-gradient(1100px 500px at 78% -10%, rgba(214,170,82,.45), transparent 60%),
+linear-gradient(150deg, #0A0A0A 0%, #17120A 45%, #2A1F0C 100%);
+padding: 6vh 28px 7vh;
+}
+.hero::before {
+content: '';
+position: absolute; inset: 0;
+background-image:
+linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px);
+background-size: 44px 44px;
+-webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+pointer-events: none;
+}
+.hero-conteudo { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+.brand .word { display: flex; align-items: center; gap: 10px; font-weight: 300; color: #fff; }
+.brand .word b { font-weight: 800; font-size: 16px; }
+.brand .word .bar { width: 2px; height: 22px; background: rgba(255,255,255,.55); }
+.brand .word span { font-size: 16px; letter-spacing: .22em; }
+
+.pill {
+display: inline-flex; align-items: center; gap: 8px;
+border: 1px solid var(--roxo-light); color: var(--roxo-light);
+border-radius: 100px; padding: 8px 18px;
+font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+background: transparent;
+}
+.pill.solid { background: linear-gradient(90deg, var(--roxo), var(--roxo-dark)); color: #fff; border-color: transparent; }
+
+h1 { font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.02em; line-height: 1.15; color: #fff; }
+h1 .destaque { color: var(--roxo-light); }
+p.hero-sub { font-size: clamp(15px, 1.6vw, 17px); font-weight: 300; color: rgba(255,255,255,.72); max-width: 640px; line-height: 1.6; }
+
+.hero-tag { margin: 3.2vh 0 2vh; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+main { padding: 6vh 0 8vh; }
+
+.section-label {
+display: flex; align-items: center; gap: 12px;
+font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+color: var(--roxo); margin-bottom: 2.4vh;
+}
+.section-label::before { content: ''; width: 34px; height: 2px; background: var(--roxo); border-radius: 2px; }
+
+nav.abas-lancamento { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5vh; padding-bottom: 4vh; border-bottom: 1px solid var(--linha); }
+.aba-lanc {
+font-family: inherit; cursor: pointer;
+border: 1px solid var(--roxo-light); color: var(--roxo-dark);
+background: transparent; border-radius: 100px; padding: 10px 22px;
+font-size: 13px; font-weight: 600; letter-spacing: .06em;
+transition: all .15s;
+}
+.aba-lanc:hover { background: var(--roxo-xlight); }
+.aba-lanc.ativa { background: linear-gradient(90deg, var(--roxo), var(--roxo-dark)); color: #fff; border-color: transparent; }
+
+nav.abas-categoria { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4vh; }
+.aba-cat {
+font-family: inherit; cursor: pointer;
+border: 1px solid var(--linha); color: var(--cinza);
+background: var(--bg-soft); border-radius: 10px; padding: 9px 18px;
+font-size: 13px; font-weight: 500; transition: all .15s;
+}
+.aba-cat:hover { color: var(--ink); border-color: var(--roxo-light); }
+.aba-cat.encerrada { opacity: .45; filter: grayscale(1); }
+.aba-cat.encerrada.ativa { opacity: .7; }
+.aba-cat.ativa { background: var(--roxo-xlight); color: var(--roxo-dark); border-color: var(--roxo-light); font-weight: 600; }
+
+.painel-lancamento { display: none; }
+.painel-lancamento.ativo { display: block; animation: fadein .3s ease; }
+.painel-categoria { display: none; }
+.painel-categoria.ativo { display: block; animation: fadein .3s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.msg-card {
+background: var(--bg-soft);
+border: 1px solid var(--linha);
+border-radius: 18px;
+padding: 26px 28px;
+margin-bottom: 22px;
+}
+.msg-topo { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.msg-titulo { font-size: 18px; font-weight: 700; color: var(--ink); }
+.chip {
+font-size: 12px; font-weight: 600; color: var(--roxo-dark);
+background: var(--roxo-xlight); border: 1px solid var(--roxo-light);
+padding: 5px 14px; border-radius: 999px;
+}
+.blocos { display: flex; flex-direction: column; gap: 14px; }
+.bloco {
+position: relative;
+background: #fff;
+border: 1px solid var(--linha);
+border-radius: 14px;
+padding: 18px 20px 16px;
+}
+.bloco .bloco-label {
+font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+color: var(--roxo); margin-bottom: 10px;
+}
+.bloco .bloco-texto {
+font-size: 15px; font-weight: 300; color: var(--ink);
+line-height: 1.65; white-space: pre-wrap; padding-right: 42px;
+}
+.bloco .bloco-texto a { color: var(--roxo-dark); word-break: break-all; }
+.bloco .anexos { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.bloco .anexo {
+display: inline-flex; align-items: center; gap: 8px;
+font-size: 12.5px; font-weight: 600; color: var(--roxo-dark);
+background: var(--roxo-xlight); border: 1px solid var(--roxo-light);
+padding: 6px 14px; border-radius: 999px; text-decoration: none;
+}
+.bloco .anexo:hover { background: var(--roxo-light); color: #fff; }
+.bloco .anexo.anexo-pendente {
+color: var(--cinza); background: var(--bg-soft); border-style: dashed; cursor: default;
+}
+.bloco .anexo.anexo-pendente:hover { background: var(--bg-soft); color: var(--cinza); }
+
+.btn-copiar {
+position: absolute; top: 14px; right: 14px;
+width: 30px; height: 30px; border-radius: 8px;
+background: #fff; border: 1px solid var(--roxo-light);
+color: var(--roxo); cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+transition: all .15s;
+}
+.btn-copiar:hover { background: var(--roxo); color: #fff; }
+.btn-copiar.copiado { border-color: var(--verde); color: var(--verde); background: #F0FDF4; }
+.btn-copiar svg { width: 15px; height: 15px; }
+
+.bloco.bloco-pendente { border-style: dashed; background: var(--bg-soft); }
+.bloco-nota { font-size: 13px; font-weight: 300; color: var(--cinza); font-style: italic; }
+
+.campo-editavel {
+font-family: inherit; font-size: inherit; font-weight: 600; color: var(--roxo-dark);
+border: none; border-bottom: 2px dashed var(--roxo-light); background: var(--roxo-xlight);
+padding: 1px 6px; border-radius: 4px; width: 76px; max-width: 100%; text-align: center;
+}
+.campo-editavel:focus { outline: none; border-bottom-style: solid; }
+
+.bloco-instrucao {
+margin-top: 12px; font-size: 12.5px; font-weight: 300; color: var(--cinza);
+font-style: italic; line-height: 1.5;
+}
+
+.msg-card.placeholder {
+border-style: dashed; background: transparent;
+padding: 22px 28px;
+}
+.msg-card.placeholder .msg-titulo { font-size: 14px; font-weight: 500; color: var(--cinza); }
+.placeholder-nota {
+margin-top: 8px; font-size: 13px; font-weight: 300; color: var(--cinza);
+max-width: 760px; line-height: 1.55;
+}
+
+.estado-vazio {
+border: 1px dashed var(--linha); border-radius: 18px;
+padding: 5vh 2vw; text-align: center; color: var(--cinza);
+font-size: 14px; font-weight: 300; background: var(--bg-soft);
+}
+
+footer.rodape {
+background: var(--ink);
+padding: 5vh 28px;
+display: flex; flex-direction: column; align-items: center; gap: 14px;
+text-align: center;
+}
+footer.rodape .brand .word { color: #fff; }
+footer.rodape p { font-size: 12.5px; color: rgba(255,255,255,.55); font-weight: 300; }
+
+@media (max-width: 760px) {
+.hero { padding: 5vh 20px 6vh; }
+.wrap { padding: 0 20px; }
+.msg-topo { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="hero-conteudo">
+<div class="brand">
+<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4"
+stroke-linejoin="round" stroke-linecap="round" aria-label="BM Mídias">
+<polygon points="50,4 90,27 90,73 50,96 10,73 10,27"></polygon>
+<polygon points="50,33 65,59 35,59"></polygon>
+<line x1="50" y1="4" x2="50" y2="33"></line><line x1="90" y1="73" x2="65" y2="59"></line>
+<line x1="10" y1="73" x2="35" y2="59"></line><line x1="90" y1="27" x2="50" y2="33"></line>
+<line x1="90" y1="27" x2="65" y2="59"></line><line x1="50" y1="96" x2="65" y2="59"></line>
+<line x1="50" y1="96" x2="35" y2="59"></line><line x1="10" y1="27" x2="35" y2="59"></line>
+<line x1="10" y1="27" x2="50" y2="33"></line>
+</svg>
+<span class="word"><b>BM</b><i class="bar"></i><span>MÍDIAS</span></span>
+</div>
+<div class="pill solid hero-tag">Tamara Damares</div>
+<h1>Mensagens do <span class="destaque">Workshop AIM LAB</span></h1>
+<p class="hero-sub">Catálogo de mensagens prontas para envio no grupo do WhatsApp, na ordem de envio de domingo, 13/12. Clique no ícone de cópia em cada bloco para copiar o texto.</p>
+</div>
+</div>
+
+<main>
+<div class="wrap">
+<div class="section-label">Selecione o momento</div>
+<nav class="abas-lancamento" id="abasLancamento"></nav>
+<div id="paineisLancamento"></div>
+</div>
+</main>
+
+<footer class="rodape">
+<div class="brand">
+<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4"
+stroke-linejoin="round" stroke-linecap="round" aria-label="BM Mídias">
+<polygon points="50,4 90,27 90,73 50,96 10,73 10,27"></polygon>
+<polygon points="50,33 65,59 35,59"></polygon>
+<line x1="50" y1="4" x2="50" y2="33"></line><line x1="90" y1="73" x2="65" y2="59"></line>
+<line x1="10" y1="73" x2="35" y2="59"></line><line x1="90" y1="27" x2="50" y2="33"></line>
+<line x1="90" y1="27" x2="65" y2="59"></line><line x1="50" y1="96" x2="65" y2="59"></line>
+<line x1="50" y1="96" x2="35" y2="59"></line><line x1="10" y1="27" x2="35" y2="59"></line>
+<line x1="10" y1="27" x2="50" y2="33"></line>
+</svg>
+<span class="word"><b>BM</b><i class="bar"></i><span>MÍDIAS</span></span>
+</div>
+<p>rafael@britomidias.com.br</p>
+</footer>
+
+<script>
+const ZOOM = 'Clique no link abaixo para entrar na aula ao vivo no Zoom 👇\n\nhttps://us06web.zoom.us/j/85777488688?pwd=Qk8I9T1TU0eZdFbtFoat6oZQe5JxCF.1';
+const MATERIAIS = 'https://aim-lab-materiais.britomidiascompany.workers.dev';
+const z = () => ({ texto: ZOOM });
+const msg = (titulo, horario, texto, extra) => ({ titulo, horario, blocos: [{ texto }, z()], ...(extra || {}) });
+const LANCAMENTOS = {
+  aimlab: {
+    label: 'AIM LAB · domingo 13/12, das 9h às 12h',
+    categorias: [
+      {
+        key: 'antes',
+        label: 'Antes da aula',
+        mensagens: [
+          msg('Mensagem 1: falta 1 hora', 'Envio: 08:00', `Bom diaaa! ✨\n\nÉ hoje o Workshop AIM LAB com a Tamara Damares!\n\nComeçamos em 1 hora, às 9h00. Pega o seu caderno, encontra um cantinho tranquilo e chega com a ideia do seu evento em mente.`),
+          msg('Mensagem 2: faltam 30 minutos', 'Envio: 08:30', `⏰ Faltam 30 minutos!\n\nO Workshop AIM LAB começa às 9h00.\n\nJá deixa o Zoom aberto e os materiais da aula por perto:\n${MATERIAIS}`),
+          msg('Mensagem 3: começou', 'Envio: 09:00', `🚨 Estamos ao vivo!\n\nO Workshop AIM LAB já começou. Entra agora, a abertura está imperdível.`),
+          msg('Mensagem 4: ainda dá tempo', 'Envio: 09:10', `Ei, você tá aí? 👀\n\nA Tamara já está ao vivo no Workshop AIM LAB. Ainda dá tempo de entrar e acompanhar desde o começo.`)
+        ]
+      },
+      {
+        key: 'aula',
+        label: 'Durante a aula',
+        mensagens: [
+          msg('Mensagem 5: Método autoral', 'Quando a Tamara começar o Método autoral (previsão 9h15)', `🧩 Método autoral: AO VIVO AGORA!\n\nA Tamara está mostrando como organizar o que você já sabe em um método com a sua cara.\n\nPega o Mapa 01 e acompanha junto.`, { gatilho: true }),
+          msg('Mensagem 6: Construção do evento', 'Quando começar a Construção do evento (previsão 9h45)', `📍 Construção do evento: AO VIVO AGORA!\n\nHora de tirar o evento do papel: formato, estrutura e cronograma.\n\nPega o Mapa 02. Essa parte é muito prática.`, { gatilho: true }),
+          {
+            titulo: 'Mensagem 7: Intervalo', gatilho: true, horario: 'Quando avisarem o intervalo (previsão 10h35)',
+            blocos: [{ texto: `☕ Intervalo rapidinho!\n\nVoltamos às {{HORARIO}}. Aproveita para se hidratar e não sai do Zoom.`, editavel: { token: '{{HORARIO}}', default: '10h40' }, instrucao: 'Troque pelo horário de volta que a Tamara falar ao vivo.' }]
+          },
+          msg('Mensagem 8: MEI e palestra', 'Na volta do intervalo (previsão 10h40)', `Voltamos! 🔥\n\nAgora é MEI e palestra: a Tamara está mostrando como montar o seu workshop e fazer um pitch com segurança.\n\nPega o Mapa 03.`, { gatilho: true }),
+          msg('Mensagem 9: Matemática do evento', 'Quando começar a Matemática do evento (previsão 11h20)', `🧮 Matemática do evento: AO VIVO AGORA!\n\nA Tamara está fazendo as contas de um evento na prática: ingressos, custos e oferta, em uma simulação ilustrativa.`, { gatilho: true })
+        ]
+      },
+      {
+        key: 'oferta',
+        label: 'Oferta',
+        mensagens: [
+          {
+            titulo: 'Mensagem 10: Abertura da oferta', gatilho: true, horario: 'Quando a Tamara apresentar o AIM LAB Private (previsão 11h35)',
+            blocos: [
+              { texto: `🚨 Apresentando o AIM LAB Private: do projeto à execução.\n\nUm acompanhamento estratégico para quem quer colocar o evento de pé com a Tamara Damares.` },
+              { texto: `O que você recebe:\n\n✅ Diagnóstico estratégico do método, do evento, do posicionamento e da oferta\n✅ Consultoria individual de 1 hora com a Tamara\n✅ Trello de implementação, com etapas e tarefas do projeto\n✅ Curso gravado para apoiar a implementação` },
+              { texto: `💳 Investimento: R$ 6.000`, instrucao: 'Parcelamento, Pix e desconto ainda não definidos. Se a Tamara confirmar, acrescente antes de enviar.' },
+              { texto: `👉 Para garantir a sua vaga:\n\n{{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' }, instrucao: 'Link de compra ainda não definido (checkout ou WhatsApp do comercial). Cole no campo antes de copiar.' }
+            ]
+          },
+          {
+            titulo: 'Mensagem 11: Lembrete antes de encerrar', gatilho: true, horario: 'Perto do encerramento (previsão 11h50)',
+            blocos: [{ texto: `⏳ Estamos quase encerrando!\n\nSe você quer a Tamara com você na construção do seu evento, essa é a hora de entrar no AIM LAB Private.\n\n👉 {{LINK}}`, editavel: { token: '{{LINK}}', default: 'COLE O LINK' } }]
+          }
+        ]
+      },
+      {
+        key: 'final',
+        label: 'Encerramento',
+        mensagens: [
+          {
+            titulo: 'Mensagem 12: Agradecimento', gatilho: true, horario: 'No encerramento (previsão 12h00)',
+            blocos: [
+              { texto: `Que manhã! ✨\n\nObrigada por estar no Workshop AIM LAB. Agora é colocar em prática o que você construiu hoje.\n\nTamara Damares` },
+              { texto: `📚 Os materiais da aula continuam aqui:\n${MATERIAIS}\n\n🎞️ Quem garantiu a gravação vai receber o acesso.` }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+
+const iconeCopiar = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+const iconeCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+function escapeHtml(str) {
+return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function linkify(html) {
+return html.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+
+function renderBloco(bloco, idx) {
+if (bloco.pendente) {
+return `
+<div class="bloco bloco-pendente">
+<div class="bloco-label">Bloco ${idx + 1}</div>
+<div class="bloco-nota">⏳ ${bloco.nota || 'Conteúdo ainda não cadastrado.'}</div>
+</div>`;
+}
+let textoHtml;
+if (bloco.editavel) {
+const partes = bloco.texto.split(bloco.editavel.token);
+const antes = linkify(escapeHtml(partes[0]));
+const depois = linkify(escapeHtml(partes[1]));
+textoHtml = `${antes}<input type="text" class="campo-editavel" ${bloco.editavel.token === '{{LINK}}' ? 'style="width:340px"' : ''} data-token="${encodeURIComponent(bloco.editavel.token)}" value="${bloco.editavel.default}">${depois}`;
+} else {
+textoHtml = linkify(escapeHtml(bloco.texto));
+}
+const anexosHtml = (bloco.anexos || []).map(anexo => {
+if (anexo.pendente) return `<span class="anexo anexo-pendente">⏳ ${anexo.label}</span>`;
+const m = (anexo.url || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+const baixar = anexo.download || (m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : '');
+return `<a class="anexo" href="${anexo.url}" target="_blank" rel="noopener">${anexo.label}</a>`
++ (baixar ? `<a class="anexo anexo-baixar" href="${baixar}" download>⬇️ Baixar imagem</a>` : '');
+}).join('');
+const instrucaoHtml = bloco.instrucao ? `<div class="bloco-instrucao">ℹ️ ${bloco.instrucao}</div>` : '';
+return `
+<div class="bloco">
+<button class="btn-copiar" onclick="copiarBloco(this)" aria-label="Copiar bloco" title="Copiar texto">${iconeCopiar}</button>
+<div class="bloco-label">Bloco ${idx + 1}</div>
+<div class="bloco-texto" data-raw="${encodeURIComponent(bloco.texto)}">${textoHtml}</div>
+${anexosHtml ? `<div class="anexos">${anexosHtml}</div>` : ''}
+${instrucaoHtml}
+</div>`;
+}
+
+function renderMensagem(msg) {
+if (msg.placeholder) {
+return `
+<div class="msg-card placeholder">
+<div>
+<span class="msg-titulo">${msg.titulo} · ainda não cadastrada</span>
+${msg.nota ? `<div class="placeholder-nota">${msg.nota}</div>` : ''}
+</div>
+</div>`;
+}
+const blocosHtml = msg.blocos.map(renderBloco).join('');
+return `
+<div class="msg-card">
+<div class="msg-topo">
+<span class="msg-titulo">${msg.titulo}</span>
+${msg.horario ? `<span class="chip">${msg.gatilho ? '🎯' : '🕐'} ${msg.horario}</span>` : ''}
+</div>
+<div class="blocos">${blocosHtml}</div>
+</div>`;
+}
+
+function renderCategoria(cat) {
+if (!cat.mensagens.length) {
+return `<div class="estado-vazio">Nenhuma mensagem cadastrada ainda em <strong>${cat.label}</strong>.</div>`;
+}
+return cat.mensagens.map(renderMensagem).join('');
+}
+
+function montarLancamento(key, lanc) {
+const inicial = Math.max(0, lanc.categorias.findIndex(c => !c.encerrada));
+const categoriasNav = lanc.categorias.map((cat, i) =>
+`<button class="aba-cat ${cat.encerrada ? 'encerrada' : ''} ${i === inicial ? 'ativa' : ''}" data-cat="${cat.key}" onclick="mostrarCategoria('${key}','${cat.key}',this)">${cat.label}</button>`
+).join('');
+const categoriasPaineis = lanc.categorias.map((cat, i) =>
+`<div class="painel-categoria ${i === inicial ? 'ativo' : ''}" data-cat="${key}-${cat.key}">${renderCategoria(cat)}</div>`
+).join('');
+return `
+<nav class="abas-categoria">${categoriasNav}</nav>
+${categoriasPaineis}`;
+}
+
+function montarPagina() {
+const abasNav = document.getElementById('abasLancamento');
+const paineis = document.getElementById('paineisLancamento');
+const keys = Object.keys(LANCAMENTOS);
+keys.forEach((key, i) => {
+const lanc = LANCAMENTOS[key];
+const aba = document.createElement('button');
+aba.className = 'aba-lanc' + (i === 0 ? ' ativa' : '');
+aba.textContent = lanc.label;
+aba.onclick = () => mostrarLancamento(key, aba);
+abasNav.appendChild(aba);
+
+const painel = document.createElement('div');
+painel.className = 'painel-lancamento' + (i === 0 ? ' ativo' : '');
+painel.dataset.lanc = key;
+painel.innerHTML = montarLancamento(key, lanc);
+paineis.appendChild(painel);
+});
+}
+
+function mostrarLancamento(key, btn) {
+document.querySelectorAll('.aba-lanc').forEach(b => b.classList.remove('ativa'));
+btn.classList.add('ativa');
+document.querySelectorAll('.painel-lancamento').forEach(p => p.classList.toggle('ativo', p.dataset.lanc === key));
+}
+
+function mostrarCategoria(lancKey, catKey, btn) {
+const nav = btn.parentElement;
+nav.querySelectorAll('.aba-cat').forEach(b => b.classList.remove('ativa'));
+btn.classList.add('ativa');
+const container = nav.parentElement;
+container.querySelectorAll('.painel-categoria').forEach(p => {
+p.classList.toggle('ativo', p.dataset.cat === `${lancKey}-${catKey}`);
+});
+}
+
+function feedbackCopiado(el) {
+const original = el.innerHTML;
+el.classList.add('copiado');
+el.innerHTML = iconeCheck;
+setTimeout(() => { el.classList.remove('copiado'); el.innerHTML = original; }, 1500);
+}
+
+function textoAtualDoBloco(bloco) {
+let texto = decodeURIComponent(bloco.querySelector('.bloco-texto').dataset.raw);
+const input = bloco.querySelector('.campo-editavel');
+if (input) {
+const token = decodeURIComponent(input.dataset.token);
+texto = texto.split(token).join(input.value || input.placeholder || '');
+}
+return texto;
+}
+
+function copiarBloco(btn) {
+const bloco = btn.closest('.bloco');
+copiarParaClipboard(textoAtualDoBloco(bloco), btn);
+}
+
+function copiarParaClipboard(texto, btn) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(texto).then(() => feedbackCopiado(btn)).catch(() => copiarComFallback(texto, btn));
+} else {
+copiarComFallback(texto, btn);
+}
+}
+
+function copiarComFallback(texto, btn) {
+const area = document.createElement('textarea');
+area.value = texto;
+area.style.position = 'fixed';
+area.style.opacity = '0';
+document.body.appendChild(area);
+area.focus();
+area.select();
+try { document.execCommand('copy'); feedbackCopiado(btn); } catch (e) {}
+document.body.removeChild(area);
+}
+
+montarPagina();
+</script>
+</body>
+</html>
